@@ -1,0 +1,299 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   ZENITH — Global CSS
+   Dark astronomy theme. Void blacks, nebula purples, pulsar blues.
+   All Shadcn/Radix CSS variable overrides live here.
+───────────────────────────────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    /* Shadcn variable mapping → Zenith void/dark theme (always dark) */
+    --background:           222 47% 4%;      /* void-950 */
+    --foreground:           220 20% 92%;     /* stardust-100 */
+
+    --card:                 224 44% 7%;      /* void-900 */
+    --card-foreground:      220 20% 88%;
+
+    --popover:              224 44% 7%;
+    --popover-foreground:   220 20% 88%;
+
+    --primary:              265 68% 51%;     /* nebula-500 */
+    --primary-foreground:   0 0% 100%;
+
+    --secondary:            224 40% 12%;     /* void-700 */
+    --secondary-foreground: 220 20% 85%;
+
+    --muted:                224 40% 12%;
+    --muted-foreground:     225 20% 55%;     /* stardust-500 */
+
+    --accent:               199 89% 61%;     /* pulsar-400 */
+    --accent-foreground:    222 47% 4%;
+
+    --destructive:          0 84% 60%;       /* flare-500 */
+    --destructive-foreground: 0 0% 100%;
+
+    --border:               224 35% 16%;     /* stardust-800 */
+    --input:                224 35% 14%;
+    --ring:                 265 68% 51%;     /* nebula-500 */
+
+    --radius:               0.5rem;
+
+    /* Chart colors */
+    --chart-1:              265 68% 51%;     /* nebula */
+    --chart-2:              199 89% 61%;     /* pulsar */
+    --chart-3:              38 92% 50%;      /* corona */
+    --chart-4:              160 84% 39%;     /* aurora */
+    --chart-5:              0 84% 60%;       /* flare */
+
+    /* ── Zenith custom vars ──────────────────────────── */
+
+    /* Font families — loaded via next/font in layout.tsx */
+    --font-display:         "Space Grotesk", system-ui, sans-serif;
+    --font-orbitron:        "Orbitron", system-ui, sans-serif;
+    --font-sans:            "Inter", system-ui, sans-serif;
+    --font-mono:            "JetBrains Mono", "Fira Code", monospace;
+
+    /* Panel dimensions */
+    --panel-width:          380px;
+    --panel-width-sm:       320px;
+    --navbar-height:        56px;
+
+    /* Glassmorphism surface */
+    --glass-bg:             rgba(8, 12, 26, 0.75);
+    --glass-border:         rgba(255, 255, 255, 0.07);
+    --glass-blur:           12px;
+
+    /* Glow intensities */
+    --glow-nebula:          0 0 24px 4px rgba(109, 40, 217, 0.4);
+    --glow-pulsar:          0 0 24px 4px rgba(56, 189, 248, 0.4);
+    --glow-corona:          0 0 24px 4px rgba(245, 158, 11, 0.4);
+    --glow-aurora:          0 0 20px 4px rgba(16, 185, 129, 0.4);
+  }
+
+  /* Force dark — Zenith has no light mode */
+  html {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+    background-color: #04050d; /* void-950 */
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Scrollable sub-panels */
+  .zenith-scrollable {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(109, 40, 217, 0.4) transparent;
+  }
+
+  .zenith-scrollable::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .zenith-scrollable::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .zenith-scrollable::-webkit-scrollbar-thumb {
+    background: rgba(109, 40, 217, 0.4);
+    border-radius: 2px;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CESIUM OVERRIDES
+   Strip Cesium's default chrome; let our UI own the layout.
+───────────────────────────────────────────────────────────────────────────── */
+
+.cesium-viewer {
+  font-family: var(--font-sans) !important;
+}
+
+/* Hide all default Cesium UI widgets — we replace them */
+.cesium-viewer-toolbar,
+.cesium-viewer-animationContainer,
+.cesium-viewer-timelineContainer,
+.cesium-viewer-bottom,
+.cesium-viewer-fullscreenContainer,
+.cesium-viewer-vrContainer,
+.cesium-viewer-geocoderContainer,
+.cesium-viewer-homeButtonContainer,
+.cesium-viewer-sceneModePicker Container,
+.cesium-viewer-projectionPickerContainer,
+.cesium-viewer-navigationHelpButtonContainer,
+.cesium-navigationInstructionsInitiallyVisible,
+.cesium-performanceDisplay-defaultContainer {
+  display: none !important;
+}
+
+/* Cesium canvas fills its container */
+.cesium-viewer-cesiumWidgetContainer,
+.cesium-widget,
+.cesium-widget canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Cesium credit overlay — keep small, bottom-right */
+.cesium-widget-credits {
+  position: absolute !important;
+  bottom: 4px !important;
+  right: 8px !important;
+  left: auto !important;
+  font-size: 9px !important;
+  color: rgba(255, 255, 255, 0.25) !important;
+  background: transparent !important;
+}
+
+.cesium-credit-expand-link,
+.cesium-credit-logoContainer {
+  display: none !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   ZENITH COMPONENT UTILITIES
+───────────────────────────────────────────────────────────────────────────── */
+
+@layer components {
+
+  /* Glass card surface */
+  .zenith-glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+  }
+
+  /* Panel gradient border (top edge highlight) */
+  .zenith-panel-border {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+    border-right: 1px solid rgba(6, 8, 20, 0.8);
+    border-bottom: 1px solid rgba(6, 8, 20, 0.8);
+  }
+
+  /* Score ring glow */
+  .zenith-score-glow {
+    filter: drop-shadow(0 0 12px rgba(109, 40, 217, 0.6));
+  }
+
+  /* Coordinate monospace badge */
+  .zenith-coord {
+    @apply font-mono text-xs tabular-nums text-stardust-400;
+  }
+
+  /* Stat label + value pair */
+  .zenith-stat-label {
+    @apply text-xs font-medium uppercase tracking-widest text-stardust-500;
+  }
+
+  .zenith-stat-value {
+    @apply text-sm font-semibold font-mono text-stardust-100 tabular-nums;
+  }
+
+  /* Pulse dot for live indicators */
+  .zenith-live-dot {
+    @apply relative inline-flex h-2 w-2;
+  }
+
+  .zenith-live-dot::before {
+    content: "";
+    @apply absolute inset-0 rounded-full bg-aurora-400 animate-pulse-ring;
+  }
+
+  .zenith-live-dot::after {
+    content: "";
+    @apply absolute inset-0 rounded-full bg-aurora-400;
+  }
+
+  /* Layer toggle button */
+  .zenith-layer-btn {
+    @apply flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium
+           transition-all duration-200 border border-transparent
+           text-stardust-400 hover:text-stardust-100 hover:bg-white/5
+           hover:border-white/10;
+  }
+
+  .zenith-layer-btn[data-active="true"] {
+    @apply text-pulsar-300 bg-pulsar-900/30 border-pulsar-800/50;
+  }
+
+  /* Navbar icon button */
+  .zenith-icon-btn {
+    @apply flex items-center justify-center h-8 w-8 rounded-md
+           text-stardust-400 transition-colors duration-150 cursor-pointer;
+  }
+
+  .zenith-icon-btn:hover {
+    @apply text-stardust-100;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   LOADING STATES
+───────────────────────────────────────────────────────────────────────────── */
+
+@layer utilities {
+
+  /* Skeleton shimmer for loading placeholders */
+  .zenith-skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Starfield background for loading screen */
+  .zenith-starfield {
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 50% 20%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 30%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 80%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 75%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 65%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 60% 45%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 55%, rgba(255,255,255,0.4) 0%, transparent 100%);
+  }
+
+  /* Nebula glow overlay */
+  .zenith-nebula-bg {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(109,40,217,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(56,189,248,0.06) 0%, transparent 60%),
+      #04050d;
+  }
+
+  /* Text glow utilities */
+  .text-glow-nebula { text-shadow: 0 0 20px rgba(109, 40, 217, 0.8); }
+  .text-glow-pulsar { text-shadow: 0 0 20px rgba(56, 189, 248, 0.8); }
+  .text-glow-corona { text-shadow: 0 0 20px rgba(245, 158, 11, 0.8); }
+  .text-glow-aurora { text-shadow: 0 0 20px rgba(16, 185, 129, 0.8); }
+}

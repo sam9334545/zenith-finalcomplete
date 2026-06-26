@@ -1,0 +1,63 @@
+{
+  "compilerOptions": {
+    /* ─── Language & Target ─────────────────────────── */
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+
+    /* ─── Next.js requirements ──────────────────────── */
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+
+    /* ─── Resolution & Interop ──────────────────────── */
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "allowJs": true,
+
+    /* ─── Strictness ────────────────────────────────── */
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "exactOptionalPropertyTypes": false,
+
+    /* ─── Path aliases ──────────────────────────────── */
+    "baseUrl": ".",
+    "paths": {
+      "@/*":            ["./*", "./zenith-phase2/*"],
+      "@/app/*":        ["./app/*", "./zenith-phase2/app/*"],
+      "@/components/*": ["./components/*", "./zenith-phase2/components/*"],
+      "@/features/*":   ["./features/*", "./zenith-phase2/features/*"],
+      "@/services/*":   ["./services/*", "./zenith-phase2/services/*"],
+      "@/hooks/*":      ["./hooks/*", "./zenith-phase2/hooks/*"],
+      "@/lib/*":        ["./lib/*", "./zenith-phase2/lib/*"],
+      "@/types/*":      ["./types/*", "./zenith-phase2/types/*"],
+      "@/store/*":      ["./store/*", "./zenith-phase2/store/*"],
+      "@/config/*":     ["./config/*", "./zenith-phase2/config/*"],
+      "@/workers/*":    ["./workers/*", "./zenith-phase2/workers/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next",
+    "out",
+    "dist",
+    "public/_cesium"
+  ]
+}
