@@ -299,7 +299,7 @@ export function LiveExplorerShowcase() {
         }));
       }
     },
-    [sidebarItems]
+    []
   );
 
   return (

@@ -127,7 +127,7 @@ function PassPredictionTable({ customLat, customLng }: { customLat?: number; cus
       });
     }
     return list;
-  }, [lat, lng, simulatedMs]);
+  }, [simulatedMs]);
 
   return (
     <div className="rounded-xl border border-white/8 bg-white/3 p-3.5 mb-3">

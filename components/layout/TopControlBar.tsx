@@ -292,12 +292,12 @@ export function TopControlBar({
                 />
               </SignedIn>
               <SignedOut>
-                <a
+                <Link
                   href="/sign-in"
                   className="h-7 px-2.5 flex items-center rounded-md border border-cyan-500/20 bg-cyan-950/10 text-[9px] font-bold uppercase tracking-wider text-cyan-400 hover:text-white hover:bg-cyan-600 hover:border-cyan-600 transition-all duration-200"
                 >
                   Sign In
-                </a>
+                </Link>
               </SignedOut>
             </div>
           </>

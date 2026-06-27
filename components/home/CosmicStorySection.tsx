@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, RefreshCw, BookOpen, ArrowRight, Wand2 } from "lucide-react";
 
@@ -120,7 +120,10 @@ export function CosmicStorySection() {
     return () => obs.disconnect();
   }, []);
 
-  const loadStory = async (type: string) => {
+  const activeTypeRef = useRef(activeType);
+  activeTypeRef.current = activeType;
+
+  const loadStory = useCallback(async (type: string) => {
     setLoading(true);
     setStory(null);
     try {
@@ -138,11 +141,11 @@ export function CosmicStorySection() {
     await new Promise((r) => setTimeout(r, 600)); // Simulate AI latency
     setStory(PRESET_STORIES[type] ?? PRESET_STORIES["iss"] ?? null);
     setLoading(false);
-  };
+  }, []);
 
   useEffect(() => {
-    if (inView) loadStory(activeType);
-  }, [inView]);
+    if (inView) loadStory(activeTypeRef.current);
+  }, [inView, loadStory]);
 
   const handleTypeChange = (type: string) => {
     setActiveType(type);
