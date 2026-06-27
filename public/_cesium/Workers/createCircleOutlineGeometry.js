@@ -1,1 +1,26 @@
-import{a as e}from"./chunk-5AJUPXGZ.js";import"./chunk-YLWWFMFQ.js";import"./chunk-YNBY2HFD.js";import"./chunk-RU2T2U4O.js";import"./chunk-VZ4ER5HI.js";import"./chunk-LTHJTGXC.js";import"./chunk-XEBZTQHW.js";import"./chunk-6LZUEMFX.js";import"./chunk-AZCCS55A.js";import"./chunk-V74K6IQF.js";import"./chunk-5HZ2G332.js";import"./chunk-LKQXJXNV.js";import"./chunk-VXS2FTO4.js";import{c as i}from"./chunk-ZQTDDQLY.js";import{a as r,c as t}from"./chunk-U4VWQPTS.js";import"./chunk-GZABERXA.js";import{b as n}from"./chunk-WM6AKY6B.js";import{f as o}from"./chunk-6K4BWAPV.js";function s(i){let r=(i=i??t.EMPTY_OBJECT).radius;n.typeOf.number("radius",r);let o={center:i.center,semiMajorAxis:r,semiMinorAxis:r,ellipsoid:i.ellipsoid,height:i.height,extrudedHeight:i.extrudedHeight,granularity:i.granularity,numberOfVerticalLines:i.numberOfVerticalLines};this._ellipseGeometry=new e(o),this._workerName="createCircleOutlineGeometry"}s.packedLength=e.packedLength,s.pack=function(i,r,t){return n.typeOf.object("value",i),e.pack(i._ellipseGeometry,r,t)};var c=new e({center:new r,semiMajorAxis:1,semiMinorAxis:1}),l={center:new r,radius:void 0,ellipsoid:i.clone(i.UNIT_SPHERE),height:void 0,extrudedHeight:void 0,granularity:void 0,numberOfVerticalLines:void 0,semiMajorAxis:void 0,semiMinorAxis:void 0};s.unpack=function(t,n,m){let u=e.unpack(t,n,c);return l.center=r.clone(u._center,l.center),l.ellipsoid=i.clone(u._ellipsoid,l.ellipsoid),l.height=u._height,l.extrudedHeight=u._extrudedHeight,l.granularity=u._granularity,l.numberOfVerticalLines=u._numberOfVerticalLines,o(m)?(l.semiMajorAxis=u._semiMajorAxis,l.semiMinorAxis=u._semiMinorAxis,m._ellipseGeometry=new e(l),m):(l.radius=u._semiMajorAxis,new s(l))},s.createGeometry=function(i){return e.createGeometry(i._ellipseGeometry)};var m=function(e,t){return o(t)&&(e=s.unpack(e,t)),e._ellipseGeometry._center=r.clone(e._ellipseGeometry._center),e._ellipseGeometry._ellipsoid=i.clone(e._ellipseGeometry._ellipsoid),s.createGeometry(e)};export{m as default};
+/**
+ * @license
+ * Cesium - https://github.com/CesiumGS/cesium
+ * Version 1.134.0
+ *
+ * Copyright 2011-2022 Cesium Contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * Columbus View (Pat. Pend.)
+ *
+ * Portions licensed separately.
+ * See https://github.com/CesiumGS/cesium/blob/main/LICENSE.md for full licensing details.
+ */
+
+import{a as n}from"./chunk-V5SJSZV2.js";import"./chunk-R6ZVPRDM.js";import"./chunk-JDS2SI7U.js";import"./chunk-C3ZWVZBT.js";import"./chunk-P4OX3GH5.js";import"./chunk-ROLW65S4.js";import"./chunk-EHJXE6DI.js";import"./chunk-HMPBXHBJ.js";import"./chunk-CXRRJONW.js";import{a as o,d as s,f as c}from"./chunk-OHY6FG25.js";import"./chunk-ZLA4WWRJ.js";import"./chunk-5R3RFRI2.js";import"./chunk-EKC5FC3Q.js";import{b as d}from"./chunk-TCJ7YKUY.js";import{e as a}from"./chunk-3RONMYFJ.js";function m(e){e=e??c.EMPTY_OBJECT;let r=e.radius;d.typeOf.number("radius",r);let l={center:e.center,semiMajorAxis:r,semiMinorAxis:r,ellipsoid:e.ellipsoid,height:e.height,extrudedHeight:e.extrudedHeight,granularity:e.granularity,numberOfVerticalLines:e.numberOfVerticalLines};this._ellipseGeometry=new n(l),this._workerName="createCircleOutlineGeometry"}m.packedLength=n.packedLength;m.pack=function(e,r,l){return d.typeOf.object("value",e),n.pack(e._ellipseGeometry,r,l)};var p=new n({center:new o,semiMajorAxis:1,semiMinorAxis:1}),i={center:new o,radius:void 0,ellipsoid:s.clone(s.UNIT_SPHERE),height:void 0,extrudedHeight:void 0,granularity:void 0,numberOfVerticalLines:void 0,semiMajorAxis:void 0,semiMinorAxis:void 0};m.unpack=function(e,r,l){let t=n.unpack(e,r,p);return i.center=o.clone(t._center,i.center),i.ellipsoid=s.clone(t._ellipsoid,i.ellipsoid),i.height=t._height,i.extrudedHeight=t._extrudedHeight,i.granularity=t._granularity,i.numberOfVerticalLines=t._numberOfVerticalLines,a(l)?(i.semiMajorAxis=t._semiMajorAxis,i.semiMinorAxis=t._semiMinorAxis,l._ellipseGeometry=new n(i),l):(i.radius=t._semiMajorAxis,new m(i))};m.createGeometry=function(e){return n.createGeometry(e._ellipseGeometry)};var u=m;function f(e,r){return a(r)&&(e=u.unpack(e,r)),e._ellipseGeometry._center=o.clone(e._ellipseGeometry._center),e._ellipseGeometry._ellipsoid=s.clone(e._ellipseGeometry._ellipsoid),u.createGeometry(e)}var E=f;export{E as default};

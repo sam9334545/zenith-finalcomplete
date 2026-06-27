@@ -1,1 +1,26 @@
-import{a as r}from"./chunk-5AJUPXGZ.js";import"./chunk-YLWWFMFQ.js";import"./chunk-YNBY2HFD.js";import"./chunk-RU2T2U4O.js";import"./chunk-VZ4ER5HI.js";import"./chunk-LTHJTGXC.js";import"./chunk-XEBZTQHW.js";import"./chunk-6LZUEMFX.js";import"./chunk-AZCCS55A.js";import"./chunk-V74K6IQF.js";import"./chunk-5HZ2G332.js";import"./chunk-LKQXJXNV.js";import"./chunk-VXS2FTO4.js";import{c as o}from"./chunk-ZQTDDQLY.js";import{a as n}from"./chunk-U4VWQPTS.js";import"./chunk-GZABERXA.js";import"./chunk-WM6AKY6B.js";import{f as t}from"./chunk-6K4BWAPV.js";var c=function(c,s){return t(s)&&(c=r.unpack(c,s)),c._center=n.clone(c._center),c._ellipsoid=o.clone(c._ellipsoid),r.createGeometry(c)};export{c as default};
+/**
+ * @license
+ * Cesium - https://github.com/CesiumGS/cesium
+ * Version 1.134.0
+ *
+ * Copyright 2011-2022 Cesium Contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * Columbus View (Pat. Pend.)
+ *
+ * Portions licensed separately.
+ * See https://github.com/CesiumGS/cesium/blob/main/LICENSE.md for full licensing details.
+ */
+
+import{a as i}from"./chunk-V5SJSZV2.js";import"./chunk-R6ZVPRDM.js";import"./chunk-JDS2SI7U.js";import"./chunk-C3ZWVZBT.js";import"./chunk-P4OX3GH5.js";import"./chunk-ROLW65S4.js";import"./chunk-EHJXE6DI.js";import"./chunk-HMPBXHBJ.js";import"./chunk-CXRRJONW.js";import{a as t,d as c}from"./chunk-OHY6FG25.js";import"./chunk-ZLA4WWRJ.js";import"./chunk-5R3RFRI2.js";import"./chunk-EKC5FC3Q.js";import"./chunk-TCJ7YKUY.js";import{e as o}from"./chunk-3RONMYFJ.js";function a(r,n){return o(n)&&(r=i.unpack(r,n)),r._center=t.clone(r._center),r._ellipsoid=c.clone(r._ellipsoid),i.createGeometry(r)}var p=a;export{p as default};

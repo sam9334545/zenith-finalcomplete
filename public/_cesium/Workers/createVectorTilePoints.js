@@ -1,1 +1,26 @@
-import{a as r}from"./chunk-FCRW2AGG.js";import{a as a}from"./chunk-FYQCPFNB.js";import{j as n}from"./chunk-AZCCS55A.js";import"./chunk-V74K6IQF.js";import"./chunk-5HZ2G332.js";import"./chunk-LKQXJXNV.js";import"./chunk-VXS2FTO4.js";import{a as t,c as o}from"./chunk-ZQTDDQLY.js";import{a as s}from"./chunk-U4VWQPTS.js";import{a as e}from"./chunk-GZABERXA.js";import"./chunk-WM6AKY6B.js";import"./chunk-6K4BWAPV.js";var i=new t,m=new s,p=new n,u=new o,c={min:void 0,max:void 0},h=r(function(r,h){var k;let f,l=new Uint16Array(r.positions);k=new Float64Array(k=r.packedBuffer),f=0,c.min=k[f++],c.max=k[f++],n.unpack(k,f,p),f+=n.packedLength,o.unpack(k,f,u);let j=c.min,A=c.max,w=l.length/3,d=l.subarray(0,w),F=l.subarray(w,2*w),g=l.subarray(2*w,3*w);a.zigZagDeltaDecode(d,F,g);let y=new Float64Array(l.length);for(let r=0;r<w;++r){let a=d[r],n=F[r],o=g[r],c=e.lerp(p.west,p.east,a/32767),h=e.lerp(p.south,p.north,n/32767),k=e.lerp(j,A,o/32767),f=t.fromRadians(c,h,k,i),l=u.cartographicToCartesian(f,m);s.pack(l,y,3*r)}return h.push(y.buffer),{positions:y.buffer}});export{h as default};
+/**
+ * @license
+ * Cesium - https://github.com/CesiumGS/cesium
+ * Version 1.134.0
+ *
+ * Copyright 2011-2022 Cesium Contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * Columbus View (Pat. Pend.)
+ *
+ * Portions licensed separately.
+ * See https://github.com/CesiumGS/cesium/blob/main/LICENSE.md for full licensing details.
+ */
+
+import{a as x}from"./chunk-GW3XWBLB.js";import{a as w}from"./chunk-HKRBQLCU.js";import{h as c}from"./chunk-HMPBXHBJ.js";import"./chunk-CXRRJONW.js";import{a as h,b as l,d as p}from"./chunk-OHY6FG25.js";import{a as i}from"./chunk-ZLA4WWRJ.js";import"./chunk-5R3RFRI2.js";import"./chunk-EKC5FC3Q.js";import"./chunk-TCJ7YKUY.js";import"./chunk-3RONMYFJ.js";var u=32767,F=new l,L=new h,b=new c,y=new p,a={min:void 0,max:void 0};function V(t){t=new Float64Array(t);let o=0;a.min=t[o++],a.max=t[o++],c.unpack(t,o,b),o+=c.packedLength,p.unpack(t,o,y)}function z(t,o){let s=new Uint16Array(t.positions);V(t.packedBuffer);let e=b,C=y,A=a.min,P=a.max,n=s.length/3,f=s.subarray(0,n),g=s.subarray(n,2*n),d=s.subarray(2*n,3*n);w.zigZagDeltaDecode(f,g,d);let m=new Float64Array(s.length);for(let r=0;r<n;++r){let k=f[r],E=g[r],H=d[r],M=i.lerp(e.west,e.east,k/u),R=i.lerp(e.south,e.north,E/u),T=i.lerp(A,P,H/u),v=l.fromRadians(M,R,T,F),D=C.cartographicToCartesian(v,L);h.pack(D,m,r*3)}return o.push(m.buffer),{positions:m.buffer}}var G=x(z);export{G as default};
