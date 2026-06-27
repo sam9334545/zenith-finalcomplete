@@ -1,4 +1,4 @@
-                                                                # Zenith – Interactive Space Exploration Platform
+ # Zenith – Interactive Space Exploration Platform
 
 Zenith is designed to provide users with an interactive environment for exploring space through realistic 3D simulations and educational tools. The platform integrates multiple modules into a single application, allowing users to navigate seamlessly between different exploration experiences.
 The project emphasizes performance, responsive design, interactive learning, and visually engaging interfaces.
@@ -20,7 +20,7 @@ Navigation to all modules
 The Homepage provides an overview of the application's capabilities and offers the primary entry point to all interactive experiences.
 
 
-                                                                          # Zenith Explorer
+ # Zenith Explorer
 
 The Zenith Explorer is an interactive educational module designed for exploring celestial objects through an intuitive interface. It provides users with detailed astronomical information while maintaining a clean and responsive user experience.
 
@@ -47,7 +47,7 @@ Performance-oriented implementation
 <img width="1743" height="947" alt="Screenshot (102)" src="https://github.com/user-attachments/assets/762e5846-91c0-4cac-a7c4-4a06f6c07270" />
 <img width="1732" height="966" alt="Screenshot (117)" src="https://github.com/user-attachments/assets/5db66733-587b-42c7-927a-b69f1e646714" />
 
-                                                  #  3D Solar Globe Explorer
+ #  3D Solar Globe Explorer
 
 The 3D Solar Globe Explorer provides an immersive visualization of celestial bodies through a fully interactive three-dimensional environment.
 
@@ -96,7 +96,7 @@ The application will be available at:
 
 http://localhost:3000
 
-                                   Dependencies
+  #  Dependencies
 
 The project utilizes the following major libraries and frameworks:
 
